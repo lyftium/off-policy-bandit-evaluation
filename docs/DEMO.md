@@ -24,7 +24,7 @@ Open [`results.json`](../results.json) and compare the E1/E2/E3 tables. The READ
 
 ## Full campaign (optional)
 
-The ZIP reports **412,931,917 bytes** via HTTP HEAD on November 6, 2026; expanded size varies by archive contents, so allow several GB. Check available disk space before downloading. The archive is supplied by the dataset publisher; inspect its contents and extract only the supplied public dataset:
+The ZIP reports **412,931,917 bytes** via HTTP HEAD on November 6, 2026; expanded size varies by archive contents, so allow several GB. Check available disk space before downloading. The `experiments` extra installs `obp==0.4.1`, which depends on PyTorch; on Linux, `pip` pulls the CUDA build (several GB) unless you first run `python -m pip install --index-url https://download.pytorch.org/whl/cpu torch`. The archive is supplied by the dataset publisher; inspect its contents and extract only the supplied public dataset:
 
 ```bash
 python -m pip install -e ".[dev,experiments]"
