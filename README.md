@@ -32,7 +32,7 @@ The [Open Bandit Dataset](https://research.zozo.com/data_release/open_bandit_dat
 
 The click counts shown previously (4,768 and 61,208) are derived from rounds × CTR; only the round counts and CTRs above are explicit fields in `results.json`.
 
-Unit tests need Python 3.10+ and a normal CPU environment, with no dataset download. The campaign additionally needs `unzip`, the public data ZIP, enough disk/memory for 1.37M rows and scikit-learn, and roughly 15 minutes in the recorded environment (880.5 seconds in the artifact). See [`docs/DEMO.md`](docs/DEMO.md) before downloading.
+Unit tests need Python 3.10+ and a normal CPU environment, with no dataset download. The campaign additionally needs `unzip`, the public data ZIP (412,931,917 bytes), the `experiments` extra (it installs `obp==0.4.1`, which depends on PyTorch: a large download on Linux unless the CPU wheel is installed first), enough disk/memory for 1.37M rows and scikit-learn, and roughly 15 minutes in the recorded environment (880.5 seconds in the artifact). See [`docs/DEMO.md`](docs/DEMO.md) before downloading.
 
 ## What I implemented
 
