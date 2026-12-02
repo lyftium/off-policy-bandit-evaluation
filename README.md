@@ -8,6 +8,8 @@ On 1,374,327 uniform-random rounds, the direct method (DM) produced a narrow 95%
 
 These are offline estimates, not observed A/B lift. [Demo](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [MIT license](LICENSE)
 
+
+**Finding:** a narrow direct-method interval missed the reference CTR; weighted estimators covered it.
 ## A small result example
 
 E1 has an independent reference: CTR 0.00495322565 over 12,357,200 BTS-logged rounds. Estimating that value from the separate random logs gives:
