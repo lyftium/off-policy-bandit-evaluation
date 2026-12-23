@@ -4,9 +4,9 @@
 
 **Abstract.** A candidate recommendation policy can be scored on logs from another policy before traffic is spent on an A/B test, but only if the estimator and its uncertainty are reported together. This note compares the direct method (DM), inverse propensity weighting (IPW), self-normalized IPW (SNIPW), and doubly robust (DR) estimation on the public Open Bandit Dataset, then scores candidate policies on a chronological holdout. On 1,374,327 uniform-random rounds, DM produced a narrow 95% percentile bootstrap interval that missed the independently logged Bernoulli Thompson Sampling click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. A narrow interval is therefore not, by itself, evidence of an accurate policy estimate. Holdout estimates, including a higher point estimate for per-slot popularity than for the logger, are offline values with wide intervals. They are not observed A/B lift.
 
-**Keywords:** off-policy evaluation, contextual bandits, inverse propensity weighting, doubly robust estimation, bootstrap, Open Bandit Dataset
+**Keywords:** off-policy evaluation, contextual bandits, inverse propensity weighting, doubly robust estimation, bootstrap, Open Bandit Dataset, SQL
 
-[Demo](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json)
+[Demo](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [SQL results](sql/RESULTS.md)
 
 ## Method
 
@@ -59,13 +59,30 @@ Popularity's point estimate sits above the logger. About 1/80 of logged rounds m
 
 Point estimates for the learners sit above random. The intervals overlap, so the differences are not a conclusive ranking. Figures: [`figures/`](figures/).
 
+## SQL on the same logs
+
+Eight SQLite queries summarise the same `random/all` and `bts/all` extracts: logger volume and CTR, propensity inputs, slot and item splits, daily rates, the chronological 70/30 cut, hashed `user_feature_0` rates, and slot-item support. They are descriptive counts and rates. They do not replace the estimator campaign above. Measured tables, the command, and dataset hashes are in [`sql/RESULTS.md`](sql/RESULTS.md) and [`sql/results.json`](sql/results.json).
+
+This run used publisher ZIP SHA-256 `e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78` (412,931,917 bytes; VERSION `08/18/2020 Open Bandit Dataset 1.0`) and SQLite 3.45.1. Runtime 112.4 seconds.
+
+| Query | Measured result |
+|---|---|
+| Logger volume | `random/all`: 1,374,327 rounds, 4,768 clicks, CTR 0.0034693344. `bts/all`: 12,357,200 rounds, 61,208 clicks, CTR 0.0049532256. |
+| Propensities | Random propensity is 0.0125 on every row. BTS propensity ranges from 0.000001 to 0.95424 (27,951 distinct values; mean 0.1094312494). |
+| Chronological holdout | Last 30% of `random/all`: 412,299 rounds, CTR 0.0035896279. |
+| Item exposure | Random item rounds 16,325–18,184. BTS item rounds 8,546–1,351,176. |
+| Slot-item cells | Both logs cover 240 cells. One BTS cell has zero clicks. Random minimum cell count 5,122. |
+
+Logged round counts, CTRs, slot CTRs, item-CTR range, and the holdout CTR match the campaign inputs already stored in `results.json`. The E1–E3 estimator tables were left unchanged.
+
 ## Limits
 
 - Public fashion-click logs only. No live A/B result and no customer production log.
 - Offline estimates depend on the behavior policy, the logged propensities, and overlap. Limited support for a target action widens the candidate-policy intervals.
 - The E1 reference CTR has its own finite-sample uncertainty.
 - The chronological split is for policy learning and evaluation. The cross-fitted reward-model folds are random.
-- The artifact does not pin a dataset checksum or a full experiment dependency lock. Continuous integration runs unit and schema tests, not the 1.37M-row campaign.
+- The SQL note pins ZIP and CSV SHA-256 values for this run. The estimator campaign still has no full dependency lock. Continuous integration runs unit, schema, and SQL-fixture tests, not the 1.37M-row campaign and not the full SQL load.
+- SQL rates are observed log summaries. Hashed user features are not demographic labels. A rare `user_feature_0` level has 12 clicks.
 
 ## Reproduction
 
@@ -76,17 +93,18 @@ python -m pip install -e ".[dev]"
 pytest -q
 ```
 
-The published seed-0 campaign is optional. The dataset ZIP reported 412,931,917 bytes via HTTP HEAD on November 6, 2026; expanded size depends on the archive, so allow several GB. The archive is the publisher's. Inspect it and extract only that public dataset. Walkthrough: [`docs/DEMO.md`](docs/DEMO.md).
+The published seed-0 campaign is optional. The dataset ZIP reported 412,931,917 bytes via HTTP HEAD on November 6, 2026; this SQL run measured the same byte count. Expanded size depends on the archive, so allow several GB. The archive is the publisher's. Inspect it and extract only that public dataset. Walkthrough: [`docs/DEMO.md`](docs/DEMO.md).
 
 ```bash
 python -m pip install -e ".[dev,experiments]"
 curl -LO https://research.zozo.com/data_release/open_bandit_dataset.zip
 unzip open_bandit_dataset.zip -d data/
 PYTHONPATH=src python scripts/run_experiments.py --data data/open_bandit_dataset
+python scripts/run_sql_analysis.py --data data/open_bandit_dataset --zip data/open_bandit_dataset.zip
 ```
 
-Expected: a regenerated `results.json` consistent with the published seed-0 values, apart from documented environment and version differences. The full campaign was not re-run for this note.
+Expected: a regenerated `results.json` consistent with the published seed-0 values, apart from documented environment and version differences. The full estimator campaign was not re-run for this note. The SQL command writes [`sql/results.json`](sql/results.json); this run's measured tables are in [`sql/RESULTS.md`](sql/RESULTS.md).
 
 Saito et al. (2021), *Open Bandit Dataset and Pipeline*. Li et al. (2010), *A Contextual-Bandit Approach to Personalized News Article Recommendation*. Li et al. (2011), *Unbiased Offline Evaluation of Bandit Algorithms*. Dudík et al. (2011), *Doubly Robust Policy Evaluation and Learning*.
 
-[Demo](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [Release metadata](releases/example-obd-seed0.json) · [MIT license](LICENSE)
+[Demo](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [SQL results](sql/RESULTS.md) · [Release metadata](releases/example-obd-seed0.json) · [MIT license](LICENSE)

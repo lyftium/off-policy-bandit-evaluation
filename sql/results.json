@@ -1,0 +1,306 @@
+{
+  "engine": "sqlite",
+  "sqlite_version": "3.45.1",
+  "command": "python scripts/run_sql_analysis.py --data data/open_bandit_dataset --zip data/open_bandit_dataset.zip --db data/obd_sql.sqlite --out sql/results.json",
+  "dataset": {
+    "name": "Open Bandit Dataset",
+    "campaign": "all",
+    "logs": [
+      "random/all/all.csv",
+      "bts/all/all.csv"
+    ],
+    "license": "CC BY 4.0",
+    "source_url": "https://research.zozo.com/data_release/open_bandit_dataset.zip",
+    "version_file": "08/18/2020 Open Bandit Dataset 1.0",
+    "files": {
+      "random/all/all.csv": {
+        "path": "data/open_bandit_dataset/random/all/all.csv",
+        "bytes": 695501426,
+        "sha256": "f24fdf91e38de41dcd15f2482279358766556be04155b35882e327b465d104b7"
+      },
+      "bts/all/all.csv": {
+        "path": "data/open_bandit_dataset/bts/all/all.csv",
+        "bytes": 6321017454,
+        "sha256": "05ba8416e6626be0dc16ee09a434d736eca1c4c274e10eabe3931521c4aeede2"
+      }
+    },
+    "zip": {
+      "path": "data/open_bandit_dataset.zip",
+      "bytes": 412931917,
+      "sha256": "e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78"
+    }
+  },
+  "loaded_rows": {
+    "random_all": 1374327,
+    "bts_all": 12357200
+  },
+  "queries": {
+    "01_logger_volume_ctr.sql": [
+      {
+        "log_name": "random/all",
+        "rounds": 1374327,
+        "clicks": 4768,
+        "ctr": 0.0034693344451502445,
+        "first_timestamp": "2019-11-24 00:00:00.007365+00:00",
+        "last_timestamp": "2019-11-30 23:59:59.408889+00:00",
+        "calendar_days": 7
+      },
+      {
+        "log_name": "bts/all",
+        "rounds": 12357200,
+        "clicks": 61208,
+        "ctr": 0.004953225649823585,
+        "first_timestamp": "2019-11-24 00:00:00.047846+00:00",
+        "last_timestamp": "2019-11-30 23:59:59.920907+00:00",
+        "calendar_days": 7
+      }
+    ],
+    "02_propensity_inputs.sql": [
+      {
+        "log_name": "random/all",
+        "rounds": 1374327,
+        "distinct_propensities": 1,
+        "min_propensity": 0.0125,
+        "mean_propensity": 0.0125,
+        "max_propensity": 0.0125,
+        "rounds_at_one_over_80": 1374327,
+        "nonpositive_propensities": 0
+      },
+      {
+        "log_name": "bts/all",
+        "rounds": 12357200,
+        "distinct_propensities": 27951,
+        "min_propensity": 1e-06,
+        "mean_propensity": 0.1094312493904768,
+        "max_propensity": 0.95424,
+        "rounds_at_one_over_80": 8419,
+        "nonpositive_propensities": 0
+      }
+    ],
+    "03_position_rates.sql": [
+      {
+        "log_name": "bts/all",
+        "position": 1,
+        "rounds": 4118481,
+        "clicks": 20357,
+        "ctr": 0.0049428417904562386
+      },
+      {
+        "log_name": "bts/all",
+        "position": 2,
+        "rounds": 4119618,
+        "clicks": 20597,
+        "ctr": 0.004999735412361049
+      },
+      {
+        "log_name": "bts/all",
+        "position": 3,
+        "rounds": 4119101,
+        "clicks": 20254,
+        "ctr": 0.004917092346121156
+      },
+      {
+        "log_name": "random/all",
+        "position": 1,
+        "rounds": 458005,
+        "clicks": 1622,
+        "ctr": 0.003541446054082379
+      },
+      {
+        "log_name": "random/all",
+        "position": 2,
+        "rounds": 458158,
+        "clicks": 1590,
+        "ctr": 0.0034704185019141867
+      },
+      {
+        "log_name": "random/all",
+        "position": 3,
+        "rounds": 458164,
+        "clicks": 1556,
+        "ctr": 0.0033961638190691543
+      }
+    ],
+    "04_item_support.sql": [
+      {
+        "log_name": "random/all",
+        "n_items": 80,
+        "min_item_rounds": 16325,
+        "max_item_rounds": 18184,
+        "item_ctr_min": 0.0011475786091347257,
+        "item_ctr_median": 0.0033213113820417554,
+        "item_ctr_max": 0.00784073506891271
+      },
+      {
+        "log_name": "bts/all",
+        "n_items": 80,
+        "min_item_rounds": 8546,
+        "max_item_rounds": 1351176,
+        "item_ctr_min": 0.0014464337372633474,
+        "item_ctr_median": 0.003283841277983492,
+        "item_ctr_max": 0.005972476806823283
+      }
+    ],
+    "05_daily_rates.sql": [
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-24",
+        "rounds": 1871061,
+        "clicks": 9005,
+        "ctr": 0.004812777349322122
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-25",
+        "rounds": 1479442,
+        "clicks": 7295,
+        "ctr": 0.004930913141576351
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-26",
+        "rounds": 1611904,
+        "clicks": 7865,
+        "ctr": 0.0048793228380846505
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-27",
+        "rounds": 1881508,
+        "clicks": 9601,
+        "ctr": 0.005102821779126105
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-28",
+        "rounds": 2070362,
+        "clicks": 9885,
+        "ctr": 0.00477452735318751
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-29",
+        "rounds": 1799911,
+        "clicks": 8666,
+        "ctr": 0.004814682503746019
+      },
+      {
+        "log_name": "bts/all",
+        "calendar_day": "2019-11-30",
+        "rounds": 1643012,
+        "clicks": 8891,
+        "ctr": 0.0054114029599296905
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-24",
+        "rounds": 206619,
+        "clicks": 700,
+        "ctr": 0.0033878781719009383
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-25",
+        "rounds": 163989,
+        "clicks": 528,
+        "ctr": 0.0032197281524980336
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-26",
+        "rounds": 179290,
+        "clicks": 684,
+        "ctr": 0.0038150482458586647
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-27",
+        "rounds": 209738,
+        "clicks": 635,
+        "ctr": 0.0030275867987679867
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-28",
+        "rounds": 231175,
+        "clicks": 848,
+        "ctr": 0.003668216718935871
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-29",
+        "rounds": 200254,
+        "clicks": 693,
+        "ctr": 0.0034606050316098556
+      },
+      {
+        "log_name": "random/all",
+        "calendar_day": "2019-11-30",
+        "rounds": 183262,
+        "clicks": 680,
+        "ctr": 0.003710534644388908
+      }
+    ],
+    "06_chrono_holdout.sql": [
+      {
+        "split": "train_first_70pct",
+        "rounds": 962028,
+        "clicks": 3288,
+        "ctr": 0.0034177799398770097,
+        "first_rank": 1,
+        "last_rank": 962028
+      },
+      {
+        "split": "holdout_last_30pct",
+        "rounds": 412299,
+        "clicks": 1480,
+        "ctr": 0.0035896279156631475,
+        "first_rank": 962029,
+        "last_rank": 1374327
+      }
+    ],
+    "07_user_feature_rates.sql": [
+      {
+        "user_feature_0": "81ce123cbb5bd8ce818f60fb3586bba5",
+        "rounds": 728985,
+        "clicks": 2366,
+        "ctr": 0.003245608620204805
+      },
+      {
+        "user_feature_0": "574464659df0fc5bac579eff2b1fff99",
+        "rounds": 485993,
+        "clicks": 1861,
+        "ctr": 0.003829273261137506
+      },
+      {
+        "user_feature_0": "cef3390ed299c09874189c387777674a",
+        "rounds": 152641,
+        "clicks": 529,
+        "ctr": 0.0034656481548207886
+      },
+      {
+        "user_feature_0": "4ae385d792f81dde128124a925a830de",
+        "rounds": 6708,
+        "clicks": 12,
+        "ctr": 0.0017889087656529517
+      }
+    ],
+    "08_action_position_support.sql": [
+      {
+        "log_name": "random/all",
+        "observed_slot_item_cells": 240,
+        "min_cell_rounds": 5122,
+        "max_cell_rounds": 6383,
+        "cells_with_zero_clicks": 0
+      },
+      {
+        "log_name": "bts/all",
+        "observed_slot_item_cells": 240,
+        "min_cell_rounds": 1573,
+        "max_cell_rounds": 496511,
+        "cells_with_zero_clicks": 1
+      }
+    ]
+  },
+  "runtime_sec": 112.4
+}
