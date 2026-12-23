@@ -16,7 +16,7 @@ python -m pip install -e ".[dev]"
 pytest -q
 ```
 
-Expected: all unit/schema tests pass. CI runs these tests, not the full data campaign.
+Expected: all unit, schema, and SQL-fixture tests pass. CI runs these tests, not the full data campaign and not the full SQL load.
 
 ## Inspect published results
 
@@ -33,7 +33,17 @@ unzip open_bandit_dataset.zip -d data/
 PYTHONPATH=src python scripts/run_experiments.py --data data/open_bandit_dataset
 ```
 
-Expected: a new `results.json` consistent with the published seed-0 campaign (environment/version differences can affect timings or numerical details). The current artifact records 880.5 seconds runtime. No dataset checksum or exact experiment dependency lock is published yet; keep the original ZIP and record package versions if reproducing for comparison.
+Expected: a new `results.json` consistent with the published seed-0 campaign (environment/version differences can affect timings or numerical details). The current artifact records 880.5 seconds runtime. The estimator campaign still has no full dependency lock. Keep the original ZIP and record package versions if reproducing for comparison.
+
+## SQL summaries (optional)
+
+Same extracted `all` logs. SQLite is in the Python standard library.
+
+```bash
+python scripts/run_sql_analysis.py --data data/open_bandit_dataset --zip data/open_bandit_dataset.zip
+```
+
+Expected: [`sql/results.json`](../sql/results.json) with the measured counts and rates in [`sql/RESULTS.md`](../sql/RESULTS.md). This SQL run recorded ZIP SHA-256 `e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78` and 112.4 seconds runtime.
 
 ## Additional results
 
