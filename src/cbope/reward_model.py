@@ -45,3 +45,13 @@ def cross_fit_q(logs: Logs, n_folds: int = 2, seed: int = 0) -> np.ndarray:
         m = RewardModel(seed=seed).fit(logs.subset(fold != k))
         q[fold == k] = m.predict_all(logs.subset(fold == k))
     return q
+
+
+def holdout_q(train: Logs, holdout: Logs, seed: int = 0) -> np.ndarray:
+    """q_hat on holdout rows from a reward model fit on the training split only.
+
+    Unlike slicing a cross-fit over the full log, no holdout row (its features
+    or its label) is ever used to fit the model that scores the holdout, so a
+    chronological evaluation window cannot leak into its own DR correction.
+    """
+    return RewardModel(seed=seed).fit(train).predict_all(holdout)

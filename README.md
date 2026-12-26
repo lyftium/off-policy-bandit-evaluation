@@ -81,6 +81,7 @@ Logged round counts, CTRs, slot CTRs, item-CTR range, and the holdout CTR match 
 - Offline estimates depend on the behavior policy, the logged propensities, and overlap. Limited support for a target action widens the candidate-policy intervals.
 - The E1 reference CTR has its own finite-sample uncertainty.
 - The chronological split is for policy learning and evaluation. The cross-fitted reward-model folds are random.
+- Code fix after the recorded campaign: E2 holdout DR now scores the holdout with a reward model fit on the first 70% only (`holdout_q`), instead of slicing the E1 cross-fit over the full log, whose random folds let holdout labels score other holdout rows. E3 replay now matches on (item, slot): a policy that returns an `(item, slot)` pair matches only when both equal the logged item and position, while an item-only policy decides for the slot of the event being replayed. The recorded `results.json`, figures, and tables above were produced before this fix and were not regenerated; a rerun of the seed-0 campaign will change the E2 DR values, and the E3 values only for policies that return a slot.
 - The SQL note pins ZIP and CSV SHA-256 values for this run. The estimator campaign still has no full dependency lock. Continuous integration runs unit, schema, and SQL-fixture tests, not the 1.37M-row campaign and not the full SQL load.
 - SQL rates are observed log summaries. Hashed user features are not demographic labels. A rare `user_feature_0` level has 12 clicks.
 

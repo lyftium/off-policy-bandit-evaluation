@@ -20,7 +20,7 @@ from cbope.data import N_ITEMS, N_POS, featurize, load_obd, time_split
 from cbope.estimators import bootstrap_ci
 from cbope.policies import EpsGreedy, LinUCB, model_greedy, popularity, uniform
 from cbope.replay import replay
-from cbope.reward_model import RewardModel, cross_fit_q
+from cbope.reward_model import RewardModel, cross_fit_q, holdout_q
 
 
 def bts_action_dist(position, seed):
@@ -105,13 +105,16 @@ def main():
 
     # E2: learn on first 70% of time, evaluate off-policy on the rest
     tr, te = time_split(logs, 0.7)
-    q_pol = RewardModel(seed=a.seed).fit(tr).predict_all(te)
+    # Reward model fit on the training period only; holdout rows never enter the fit.
+    q_pol = holdout_q(tr, te, seed=a.seed)
     p_logged = q_pol[np.arange(len(te)), te.action]
     res["reward_model_test"] = {
         "auc": float(roc_auc_score(te.reward, p_logged)),
         "log_loss": float(log_loss(te.reward, p_logged)),
         "base_rate_log_loss": float(log_loss(te.reward, np.full(len(te), tr.reward.mean())))}
-    q_te = q_all[len(tr):]
+    # E2 DR uses the train-only reward model above, not the E1 cross-fit over the
+    # full log (whose random folds let holdout labels score other holdout rows).
+    q_te = q_pol
     pols = {"uniform (logger)": uniform(te), "popularity": popularity(tr, te),
             "model-greedy (GBDT)": model_greedy(q_pol),
             "Bernoulli-TS (production)": bts_action_dist(te.position, a.seed)}
