@@ -60,4 +60,4 @@ Overlapping intervals do not support a reliable winner.
 
 ## Limitations
 
-Public fashion-click logs only; no live experiment or realized lift. Results depend on logging and propensity assumptions. The chronological split applies to policy learning/evaluation, not the separate random cross-fitted reward-model folds. The artifact does not pin a dataset checksum or complete dependency lock. CPU/schema tests do not rerun the 1.37M-row campaign.
+Public fashion-click logs only; no live experiment or realized lift. Results depend on logging and propensity assumptions. The chronological split applies to policy learning/evaluation, not the separate random cross-fitted reward-model folds. Since the recorded run, the code fits the E2 holdout DR reward model on the training period only and matches E3 replay on (item, slot); the tables here still report the recorded pre-fix run. The artifact does not pin a dataset checksum or complete dependency lock. CPU/schema tests do not rerun the 1.37M-row campaign.
